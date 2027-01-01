@@ -34,7 +34,10 @@ from app.db import WHATSAPP_MAP, engine
 # --------------------------------------------------------------------------- #
 def get_mappings() -> dict:
     with engine.connect() as conn:
-        rows = conn.execute(WHATSAPP_MAP.select()).fetchall()
+        rows = conn.execute(
+            WHATSAPP_MAP.select().with_only_columns(
+                WHATSAPP_MAP.c.store_id, WHATSAPP_MAP.c.whatsapp_group_id)
+        ).fetchall()
     return {r.store_id: r.whatsapp_group_id for r in rows}
 
 

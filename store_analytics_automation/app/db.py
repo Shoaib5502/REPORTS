@@ -142,9 +142,38 @@ MODEL_METRICS = Table(
 )
 
 
+def _ensure_columns() -> None:
+    """Add columns that newer code expects but an older database lacks.
+
+    create_all() never alters existing tables, so a PostgreSQL/MySQL database
+    created by an earlier schema version (e.g. store_whatsapp_map without
+    group_name) would crash at runtime. This adds any missing columns.
+    """
+    from sqlalchemy import inspect
+    insp = inspect(engine)
+    existing = set(insp.get_table_names())
+    missing = []
+    for table in metadata.tables.values():
+        if table.name not in existing:
+            continue
+        have = {c["name"] for c in insp.get_columns(table.name)}
+        for col in table.columns:
+            if col.name not in have:
+                missing.append((table.name, col))
+    if not missing:
+        return
+    with engine.begin() as conn:
+        for table_name, col in missing:
+            coltype = col.type.compile(dialect=engine.dialect)
+            conn.execute(text(f"ALTER TABLE {table_name} ADD COLUMN {col.name} {coltype}"))
+            print(f"[db] migrated: added column {table_name}.{col.name}")
+
+
 def init_db() -> None:
-    """Create all tables/indexes if they do not exist (idempotent)."""
+    """Create all tables/indexes if they do not exist (idempotent),
+    and add any columns missing from older databases."""
     metadata.create_all(engine)
+    _ensure_columns()
     # Indexes (kept in code so SQLite/MySQL/Postgres all get them).
     Index("idx_ops_date", OPS.c.business_date)
     Index("idx_ops_store_date", OPS.c.store_id, OPS.c.business_date)

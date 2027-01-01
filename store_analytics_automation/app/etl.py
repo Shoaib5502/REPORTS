@@ -277,7 +277,8 @@ def build_features():
                 peak_map[sid] = float(sub.loc[sub["customer_visits"].idxmax(), "hour"])
                 peak_source[sid] = "hourly_customer_flow"
     df["peak_customer_hour"] = df["store_id"].map(peak_map)
-    df["peak_hour_source"] = df["store_id"].map(peak_source)
+    df["peak_hour_source"] = pd.Series(
+        [peak_source.get(s) for s in df["store_id"]], index=df.index, dtype=object)
     missing_peak = df["peak_customer_hour"].isna()
     if missing_peak.any():  # fall back to open_hour + 4, clearly flagged as proxy
         df.loc[missing_peak, "peak_customer_hour"] = df.loc[missing_peak, "open_hour"] + 4
