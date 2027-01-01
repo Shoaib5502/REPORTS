@@ -94,7 +94,7 @@ def dashboard():
         return HTMLResponse(render_empty_dashboard())
     if an is None:
         return HTMLResponse(render_empty_dashboard())
-    return HTMLResponse(render_dashboard(an, df, predictions))
+    return HTMLResponse(render_dashboard(an, df, shifts, incidents, predictions))
 
 
 @app.get("/health")
