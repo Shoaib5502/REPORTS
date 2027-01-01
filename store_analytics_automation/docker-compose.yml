@@ -13,5 +13,37 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  # Full app: API + daily scheduler + weekly tuning in one container.
+  #   docker compose up -d --build app
+  app:
+    build: .
+    container_name: store-analytics-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://storeapp:storeapp@db:5432/storeanalytics
+      REPORT_TIME: "20:00"
+      TIMEZONE: Asia/Kolkata
+      WHATSAPP_MODE: disabled
+    ports: ["8000:8000"]
+    volumes: ["./reports:/app/reports", "./models:/app/models"]
+    command: ["python", "scripts/run_all.py", "--no-seed", "--serve"]
+
+  # Optional QR WhatsApp bridge (unofficial; see whatsapp-bridge/README.md).
+  #   docker compose --profile whatsapp up -d whatsapp-bridge
+  whatsapp-bridge:
+    image: node:20-alpine
+    container_name: store-analytics-whatsapp-bridge
+    profiles: ["whatsapp"]
+    working_dir: /bridge
+    volumes: ["./whatsapp-bridge:/bridge", "wa_auth:/bridge/auth_info"]
+    command: ["sh", "-c", "npm install --no-audit --no-fund && node server.js"]
+    ports: ["3101:3101"]
+    environment:
+      BRIDGE_PORT: "3101"
+
 volumes:
   store_pgdata:
+  wa_auth:

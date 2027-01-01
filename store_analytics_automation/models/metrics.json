@@ -1,0 +1,47 @@
+{
+  "total_customer_visit": {
+    "model_name": "XGBoost",
+    "metrics": {
+      "MAE": 72.03652199639214,
+      "RMSE": 77.98720470578428
+    },
+    "tuned": false,
+    "trained_at": "2027-01-01T09:02:26.592596+00:00"
+  },
+  "customer_purchase": {
+    "model_name": "RandomForest",
+    "metrics": {
+      "MAE": 10.500326681536055,
+      "RMSE": 12.970184323844668
+    },
+    "tuned": false,
+    "trained_at": "2027-01-01T09:02:27.461758+00:00"
+  },
+  "cashiers_count_in_store": {
+    "model_name": "XGBoost",
+    "metrics": {
+      "MAE": 0.9651354206932916,
+      "RMSE": 1.197351078156047
+    },
+    "tuned": false,
+    "trained_at": "2027-01-01T09:02:28.443182+00:00"
+  },
+  "theft_flag": {
+    "model_name": "RandomForest",
+    "metrics": {
+      "accuracy": 0.85,
+      "roc_auc": 0.6368094148414514
+    },
+    "tuned": false,
+    "trained_at": "2027-01-01T09:02:29.265746+00:00"
+  },
+  "cashier_efficiency": {
+    "model_name": "RandomForest",
+    "metrics": {
+      "MAE": 15.912202577754075,
+      "RMSE": 19.426410213441994
+    },
+    "tuned": false,
+    "trained_at": "2027-01-01T09:02:30.494297+00:00"
+  }
+}

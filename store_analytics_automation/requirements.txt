@@ -1,11 +1,22 @@
+# --- Core ETL / database ---
 pandas>=2.2,<3
 numpy>=1.26
 SQLAlchemy>=2.0
 psycopg[binary]>=3.2
+PyMySQL>=1.1
+
+# --- ML ---
 scikit-learn>=1.5
+xgboost>=2.0
+lightgbm>=4.0
 joblib>=1.4
+
+# --- Reporting ---
 matplotlib>=3.9
+seaborn>=0.13
 reportlab>=4.2
+
+# --- API / scheduler ---
 fastapi>=0.115
 uvicorn[standard]>=0.30
 apscheduler>=3.10,<4
