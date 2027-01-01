@@ -1,0 +1,8 @@
+# System-cron alternative to the built-in APScheduler (app/scheduler.py).
+# Install with:  crontab -e   then paste (adjust paths/times).
+# Daily reports + WhatsApp delivery at 20:00:
+0 20 * * * cd /home/user/REPORTS/store_analytics_automation && .venv/bin/python -m app.scheduler --now >> logs/cron.log 2>&1
+# Weekly model fine-tuning (Sunday 02:00):
+0 2 * * 0 cd /home/user/REPORTS/store_analytics_automation && .venv/bin/python -m app.scheduler --tune-now >> logs/cron.log 2>&1
+# Airflow equivalent: a DAG with two tasks calling the same two commands
+# (app.scheduler.daily_job / app.scheduler.weekly_tune_job) on the schedules above.

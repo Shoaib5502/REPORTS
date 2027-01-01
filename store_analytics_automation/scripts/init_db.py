@@ -1,7 +1,16 @@
+"""Create all tables/indexes. Idempotent.
+
+  python scripts/init_db.py
+Uses SQLAlchemy metadata (works for PostgreSQL/MySQL/SQLite via DATABASE_URL).
+For PostgreSQL you may alternatively apply sql/schema.sql with psql.
+"""
+import sys
 from pathlib import Path
-from app.db import engine
-sql=(Path(__file__).resolve().parents[1]/"sql/schema.sql").read_text()
-with engine.begin() as conn:
-    for statement in sql.split(";"):
-        if statement.strip(): conn.exec_driver_sql(statement)
-print("Database schema created.")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+
+from app.db import engine, init_db
+
+if __name__ == "__main__":
+    init_db()
+    print(f"Database schema created ({engine.url}).")
